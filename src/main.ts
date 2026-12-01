@@ -1,0 +1,3 @@
+import Admin from './Admin.vue'; import {loadContent} from './data';
+import {createApp} from 'vue'; import {createPinia} from 'pinia'; import {createRouter,createWebHashHistory} from 'vue-router'; import App from './App.vue'; import Page from './Page.vue'; import './style.scss';
+const routes=['/','/home','/hotels','/features','/platform','/projects','/projects/:id','/about','/articles','/articles/:id','/contacts','/benefits','/equipment','/team'].map(path=>({path,component:Page})); routes.push({path:'/admin',component:Admin}); loadContent(); const router=createRouter({history:createWebHashHistory(import.meta.env.BASE_URL),routes,scrollBehavior:()=>({top:0})}); createApp(App).use(createPinia()).use(router).mount('#app');
